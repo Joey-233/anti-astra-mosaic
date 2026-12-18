@@ -1,0 +1,42 @@
+{
+  "name": "anti-astra-mosaic",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Anti-GPT-6.3-Astra next-gen irreversible mosaic tool — destroys original pixels via global-palette decoy synthesis before mosaicking (100% local, zero runtime deps, MIT).",
+  "license": "MIT",
+  "author": "Joey-233",
+  "homepage": "https://joey-233.github.io/anti-astra-mosaic/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Joey-233/anti-astra-mosaic.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Joey-233/anti-astra-mosaic/issues"
+  },
+  "keywords": [
+    "anti-astra",
+    "gpt-6.3-astra",
+    "mosaic",
+    "redaction",
+    "privacy",
+    "anti-ai",
+    "demosaic",
+    "csprng",
+    "offline",
+    "typescript",
+    "zero-dependencies"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}
