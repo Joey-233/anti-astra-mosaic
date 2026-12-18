@@ -87,7 +87,7 @@ The production build uses relative asset paths (`base: './'`), so `dist/` can be
 
 ### Offline / sandboxed toolchains
 
-Vite and Vitest normally launch optional helper processes (esbuild's native service, and `net use` on Windows for mapped-drive probing). The repository includes `.npmrc` + `scripts/offline-toolchain-preload.cjs`: npm loads the preload automatically, it probes whether piped child processes work, and only in restricted environments does it route the small esbuild surface Vite needs to the already-installed `typescript` compiler and answer the `net use` probe locally. In a normal environment it is a no-op. Vite's config also keeps `esbuild: false` with a TypeScript-only transform plugin, so builds contain no hidden native minifier dependency. No runtime package is added by any of this.
+Vite and Vitest normally launch optional helper processes (esbuild's native service, and `net use` on Windows for mapped-drive probing). For restricted or air-gapped sandboxes that block child processes, `scripts/offline-toolchain-preload.cjs` can be opted into via `NODE_OPTIONS="--require=./scripts/offline-toolchain-preload.cjs"`: it probes whether piped child processes work, and only in restricted environments does it route the small esbuild surface Vite needs to the already-installed `typescript` compiler and answer the `net use` probe locally. Vite's config also keeps `esbuild: false` with `optimizeDeps.noDiscovery: true` and a TypeScript-only transform plugin, so builds contain no hidden native minifier dependency and add zero runtime packages.
 
 ## Using the studio
 

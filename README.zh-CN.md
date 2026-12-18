@@ -87,7 +87,7 @@ npx vitest run     # 安全与健壮性自动化测试
 
 ### 离线 / 沙箱工具链说明
 
-Vite 与 Vitest 通常会启动可选辅助进程（esbuild 原生服务；Windows 下还会执行 `net use` 探测映射盘）。仓库内置 `.npmrc` 与 `scripts/offline-toolchain-preload.cjs`：npm 会自动加载该预加载脚本，它先探测带管道的子进程是否可用；仅在受限环境中，才把 Vite 所需的少量 esbuild 接口转交给已安装的 `typescript` 编译器，并在本地应答 `net use` 探测。正常环境里它不做任何事。`vite.config.ts` 同时设置 `esbuild: false` 并自带 TypeScript 转换插件，因此构建不隐式依赖原生压缩器，也不会新增运行时依赖。
+Vite 与 Vitest 通常会启动可选辅助进程（esbuild 原生服务；Windows 下还会执行 `net use` 探测映射盘）。对于禁止派生子进程的受限沙箱环境，可通过 `NODE_OPTIONS="--require=./scripts/offline-toolchain-preload.cjs"` 按需启用内置的 `scripts/offline-toolchain-preload.cjs`：它会探测带管道的子进程是否可用，仅在受限环境中把 Vite 所需的少量 esbuild 接口转交给已安装的 `typescript` 编译器并在本地应答 `net use` 探测。`vite.config.ts` 同时设置 `esbuild: false`、`optimizeDeps.noDiscovery: true` 并自带 TypeScript 转换插件，因此构建不隐式依赖原生压缩器，也不会新增任何运行时依赖。
 
 ## 使用步骤
 
